@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carte Sectorielle V2 — Observatoire Homelab</title>
+  <link rel="stylesheet" href="./css/observatory.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="viewport" aria-label="Carte Sectorielle 3D multi-systèmes"></canvas>
+  <div id="label-layer" class="label-layer" aria-hidden="true"></div>
+
+  <header class="hud-top">
+    <div class="hud-brand">
+      <h1 id="app-title">Carte Sectorielle V2</h1>
+      <p id="app-subtitle">Chargement des secteurs…</p>
+    </div>
+
+    <div class="hud-actions">
+      <div class="segmented" role="group" aria-label="Source de données">
+        <button type="button" id="btn-mode-demo" class="btn">Démo</button>
+        <button type="button" id="btn-mode-live" class="btn">Live</button>
+      </div>
+      <button type="button" id="btn-load-file" class="btn">Importer JSON…</button>
+      <input type="file" id="file-input" accept=".json,application/json" hidden>
+      <a class="btn btn-primary" href="./index.html">← Observatoire 3D</a>
+      <button type="button" id="btn-credits" class="btn">© Crédits</button>
+    </div>
+  </header>
+
+  <aside class="hud-sidebar" aria-label="Liste des secteurs">
+    <h2>Secteurs &amp; Nœuds</h2>
+    <div id="sector-list" class="entity-list"></div>
+    <div class="summary-strip">
+      <div><strong id="stat-sectors">0</strong>Secteurs</div>
+      <div><strong id="stat-nodes">0</strong>Nœuds</div>
+      <div><strong id="stat-links">0</strong>Liens</div>
+    </div>
+  </aside>
+
+  <aside id="inspector" class="hud-inspector hidden" aria-label="Détails du secteur ou du nœud">
+    <div class="inspector-header">
+      <span class="inspector-kind">Astrométrie</span>
+      <button type="button" id="inspector-close" class="btn" aria-label="Fermer">✕</button>
+    </div>
+    <div id="inspector-content"></div>
+  </aside>
+
+  <footer class="hud-bottom">
+    <div class="dock-group">
+      <div class="scale-indicator">
+        <span class="scale-bar" aria-hidden="true"></span>
+        <span id="scale-readout">Échelle : -- UA</span>
+      </div>
+    </div>
+
+    <div class="dock-group">
+      <button type="button" id="btn-view-overview" class="btn">Vue globale</button>
+      <button type="button" id="btn-view-top" class="btn">Vue zénithale</button>
+      <button type="button" id="btn-toggle-orbits" class="btn">Orbites</button>
+      <button type="button" id="btn-toggle-links" class="btn">Liens</button>
+    </div>
+  </footer>
+
+  <div id="tooltip" class="tooltip hidden" role="status"></div>
+  <div id="error-overlay" class="error-overlay hidden" role="alert"></div>
+
+  <div id="credits-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="credits-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="credits-title">Crédits &amp; Licences</h2>
+        <button type="button" id="credits-close" class="btn">Fermer</button>
+      </div>
+      <div data-credits-body></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/sector-map-app.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      setTimeout(function () {
+        if (!window.__OBSERVATORY_BOOTED__ && window.location.protocol === 'file:') {
+          var box = document.getElementById('error-overlay');
+          if (!box) return;
+          box.classList.remove('hidden');
+          box.innerHTML =
+            '<div class="error-card">' +
+            '<h2>Ouverture directe en file:// bloquée par le navigateur</h2>' +
+            '<p class="error-subtitle">Les navigateurs modernes bloquent le chargement des modules JavaScript ES locaux via <code>file://</code>.</p>' +
+            '<div class="error-hint">Pour lancer la Carte Sectorielle 100 % hors-ligne, exécutez dans ce dossier :<br><code>python3 -m http.server 8000</code><br>Puis ouvrez <code>http://localhost:8000/carte-sectorielle.html</code>.</div>' +
+            '</div>';
+        }
+      }, 900);
+    });
+  </script>
+</body>
+</html>

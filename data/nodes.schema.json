@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/homelab-observatory/nodes.schema.json",
+  "title": "Homelab Observatory Infrastructure Schema",
+  "description": "Déclaration complète et 100 % dynamique d'une infrastructure homelab multi-hyperviseurs pour l'Observatoire 3D et la Carte Sectorielle.",
+  "type": "object",
+  "required": ["schemaVersion", "meta", "hypervisors", "nodes"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Référence optionnelle vers le schéma JSON."
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Version sémantique du format de données (ex. 1.0.0)."
+    },
+    "meta": {
+      "type": "object",
+      "required": ["title", "generatedAt", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Nom affiché de l'observatoire."
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Sous-titre affiché dans l'en-tête."
+        },
+        "generatedAt": {
+          "type": "string",
+          "minLength": 10,
+          "description": "Horodatage ISO-8601 de génération du jeu de données."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["demo", "live", "custom"],
+          "description": "Origine du jeu de données."
+        }
+      }
+    },
+    "hypervisors": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Liste des hyperviseurs (1 hyperviseur = 1 soleil ; N hyperviseurs = N systèmes solaires, sans plafond).",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$",
+            "description": "Identifiant unique de l'hyperviseur."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Nom affiché de l'hyperviseur."
+          },
+          "sectorLabel": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Nom du secteur affiché dans la Carte Sectorielle."
+          },
+          "role": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "address": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Adresse ou nom logique (facultatif)."
+          },
+          "status": {
+            "type": "string",
+            "enum": ["online", "degraded", "offline", "maintenance"]
+          },
+          "position": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": { "type": "number" },
+            "description": "Position [x, y, z] du soleil dans l'espace. Si omise, calculée automatiquement."
+          },
+          "appearance": {
+            "$ref": "#/$defs/appearance"
+          },
+          "metrics": {
+            "$ref": "#/$defs/metrics"
+          },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string", "maxLength": 40 }
+          }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "description": "Nœuds en orbite autour des hyperviseurs (VMs, LXC, NAS, routeurs, postes).",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "type", "hypervisorId", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "type": {
+            "type": "string",
+            "enum": ["vm", "lxc", "nas", "router", "workstation", "service"]
+          },
+          "hypervisorId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$",
+            "description": "Doit correspondre à l'id d'un hyperviseur déclaré."
+          },
+          "role": {
+            "type": "string",
+            "maxLength": 140
+          },
+          "address": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "status": {
+            "type": "string",
+            "enum": ["online", "degraded", "offline", "maintenance"]
+          },
+          "orbit": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "radius": { "type": "number", "minimum": 4, "maximum": 500 },
+              "speed": { "type": "number", "minimum": 0, "maximum": 2 },
+              "inclinationDeg": { "type": "number", "minimum": -85, "maximum": 85 },
+              "phaseDeg": { "type": "number", "minimum": 0, "maximum": 360 }
+            }
+          },
+          "appearance": {
+            "$ref": "#/$defs/appearance"
+          },
+          "metrics": {
+            "$ref": "#/$defs/metrics"
+          },
+          "containers": {
+            "type": "array",
+            "description": "Conteneurs en orbite autour de ce nœud.",
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "status"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+                "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+                "image": { "type": "string", "maxLength": 120 },
+                "status": { "type": "string", "enum": ["running", "stopped", "degraded"] },
+                "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+              }
+            }
+          },
+          "scripts": {
+            "type": "array",
+            "description": "Tâches planifiées ou scripts associés à ce nœud.",
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "status"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+                "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+                "schedule": { "type": "string", "maxLength": 64 },
+                "status": { "type": "string", "enum": ["ok", "warning", "error", "idle"] },
+                "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+              }
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string", "maxLength": 40 }
+          }
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "description": "Liens réseau logiques entre nœuds ou hyperviseurs.",
+      "items": {
+        "type": "object",
+        "required": ["from", "to"],
+        "additionalProperties": false,
+        "properties": {
+          "from": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "to": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "label": { "type": "string", "maxLength": 80 },
+          "protocol": { "type": "string", "maxLength": 32 },
+          "bandwidthMbps": { "type": "number", "minimum": 0 },
+          "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+          "bidirectional": { "type": "boolean" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "appearance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Couleur principale hexadécimale."
+        },
+        "accentColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Couleur secondaire pour bandes, atmosphère ou couronne."
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0.4,
+          "maximum": 30,
+          "description": "Rayon 3D de l'astre."
+        },
+        "surface": {
+          "type": "string",
+          "enum": ["star", "gas_giant", "ice_giant", "rocky", "terrestrial", "oceanic", "desert", "lunar"],
+          "description": "Type de texture procédurale Canvas 100 % MIT."
+        },
+        "texture": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Chemin relatif local optionnel vers une texture image personnalisée (ex. assets/textures/ma-planete.jpg)."
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Chemin relatif local optionnel vers un modèle .glb personnalisé."
+        },
+        "rings": {
+          "type": "boolean",
+          "description": "Ajoute un anneau planétaire procédural."
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cpuPercent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "ramPercent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "storagePercent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "uptimeDays": { "type": "number", "minimum": 0 }
+      }
+    }
+  }
+}

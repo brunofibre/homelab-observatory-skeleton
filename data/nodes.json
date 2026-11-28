@@ -1,0 +1,323 @@
+{
+  "$schema": "./nodes.schema.json",
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "title": "Observatoire Homelab — Démo",
+    "subtitle": "Jeu de données 100 % fictif (2 hyperviseurs, N systèmes solaires)",
+    "generatedAt": "2026-01-15T10:00:00Z",
+    "source": "demo"
+  },
+  "hypervisors": [
+    {
+      "id": "hypervisor-01",
+      "name": "hypervisor-01",
+      "sectorLabel": "Secteur Alpha",
+      "role": "Hyperviseur principal — Calcul & Services",
+      "address": "198.51.100.10",
+      "status": "online",
+      "position": [-58, 0, 0],
+      "appearance": {
+        "color": "#f59e0b",
+        "accentColor": "#fef08a",
+        "radius": 6.0,
+        "surface": "star"
+      },
+      "metrics": {
+        "cpuPercent": 28,
+        "ramPercent": 54,
+        "storagePercent": 42,
+        "uptimeDays": 48
+      },
+      "tags": ["compute", "primary"]
+    },
+    {
+      "id": "hypervisor-02",
+      "name": "hypervisor-02",
+      "sectorLabel": "Secteur Beta",
+      "role": "Hyperviseur secondaire — Stockage & Sauvegarde",
+      "address": "203.0.113.10",
+      "status": "online",
+      "position": [68, 8, -24],
+      "appearance": {
+        "color": "#38bdf8",
+        "accentColor": "#e0f2fe",
+        "radius": 5.2,
+        "surface": "star"
+      },
+      "metrics": {
+        "cpuPercent": 19,
+        "ramPercent": 41,
+        "storagePercent": 63,
+        "uptimeDays": 62
+      },
+      "tags": ["storage", "replica"]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "vm-proxy",
+      "name": "vm-proxy",
+      "type": "router",
+      "hypervisorId": "hypervisor-01",
+      "role": "Passerelle inverse & terminaison TLS",
+      "address": "198.51.100.20",
+      "status": "online",
+      "orbit": {
+        "radius": 16,
+        "speed": 0.28,
+        "inclinationDeg": 3,
+        "phaseDeg": 25
+      },
+      "appearance": {
+        "color": "#3b82f6",
+        "accentColor": "#93c5fd",
+        "radius": 2.1,
+        "surface": "ice_giant"
+      },
+      "metrics": {
+        "cpuPercent": 14,
+        "ramPercent": 32,
+        "storagePercent": 24,
+        "uptimeDays": 48
+      },
+      "containers": [
+        { "id": "ct-reverse-proxy", "name": "reverse-proxy", "image": "caddy:2-alpine", "status": "running", "color": "#38bdf8" },
+        { "id": "ct-dns-resolver", "name": "dns-resolver", "image": "unbound:latest", "status": "running", "color": "#22d3ee" }
+      ],
+      "scripts": [
+        { "id": "job-cert-renew", "name": "renew-tls.sh", "schedule": "0 3 * * *", "status": "ok", "color": "#fbbf24" }
+      ],
+      "tags": ["edge", "network"]
+    },
+    {
+      "id": "vm-apps",
+      "name": "vm-apps",
+      "type": "vm",
+      "hypervisorId": "hypervisor-01",
+      "role": "Hôte applicatif conteneurisé",
+      "address": "198.51.100.30",
+      "status": "online",
+      "orbit": {
+        "radius": 27,
+        "speed": 0.19,
+        "inclinationDeg": -4,
+        "phaseDeg": 145
+      },
+      "appearance": {
+        "color": "#10b981",
+        "accentColor": "#6ee7b7",
+        "radius": 2.6,
+        "surface": "terrestrial"
+      },
+      "metrics": {
+        "cpuPercent": 41,
+        "ramPercent": 67,
+        "storagePercent": 51,
+        "uptimeDays": 31
+      },
+      "containers": [
+        { "id": "ct-wiki", "name": "docs-wiki", "image": "wiki:stable", "status": "running", "color": "#34d399" },
+        { "id": "ct-git", "name": "git-forge", "image": "forgejo:latest", "status": "running", "color": "#60a5fa" },
+        { "id": "ct-home-auto", "name": "home-auto", "image": "automation:stable", "status": "running", "color": "#a78bfa" },
+        { "id": "ct-db-pg", "name": "postgres-main", "image": "postgres:16-alpine", "status": "running", "color": "#38bdf8" }
+      ],
+      "scripts": [
+        { "id": "job-db-dump", "name": "pg-snapshot.sh", "schedule": "30 2 * * *", "status": "ok", "color": "#fbbf24" },
+        { "id": "job-health", "name": "health-probe.py", "schedule": "*/5 * * * *", "status": "ok", "color": "#f59e0b" }
+      ],
+      "tags": ["apps", "docker"]
+    },
+    {
+      "id": "lxc-monitoring",
+      "name": "lxc-monitoring",
+      "type": "lxc",
+      "hypervisorId": "hypervisor-01",
+      "role": "Métriques, journaux & tableaux de bord",
+      "address": "198.51.100.40",
+      "status": "online",
+      "orbit": {
+        "radius": 38,
+        "speed": 0.13,
+        "inclinationDeg": 6,
+        "phaseDeg": 265
+      },
+      "appearance": {
+        "color": "#a855f7",
+        "accentColor": "#e9d5ff",
+        "radius": 1.9,
+        "surface": "rocky"
+      },
+      "metrics": {
+        "cpuPercent": 22,
+        "ramPercent": 49,
+        "storagePercent": 38,
+        "uptimeDays": 48
+      },
+      "containers": [
+        { "id": "ct-metrics", "name": "metrics-tsdb", "image": "prometheus:latest", "status": "running", "color": "#f472b6" },
+        { "id": "ct-dash", "name": "dashboards", "image": "grafana:latest", "status": "running", "color": "#fb923c" }
+      ],
+      "scripts": [
+        { "id": "job-export", "name": "export-topology.py", "schedule": "*/1 * * * *", "status": "ok", "color": "#38bdf8" }
+      ],
+      "tags": ["observability"]
+    },
+    {
+      "id": "nas-01",
+      "name": "nas-01",
+      "type": "nas",
+      "hypervisorId": "hypervisor-02",
+      "role": "Stockage partagé NFS / SMB & snapshots",
+      "address": "203.0.113.20",
+      "status": "online",
+      "orbit": {
+        "radius": 18,
+        "speed": 0.22,
+        "inclinationDeg": 2,
+        "phaseDeg": 60
+      },
+      "appearance": {
+        "color": "#f97316",
+        "accentColor": "#fed7aa",
+        "radius": 3.1,
+        "surface": "gas_giant",
+        "rings": true
+      },
+      "metrics": {
+        "cpuPercent": 16,
+        "ramPercent": 58,
+        "storagePercent": 64,
+        "uptimeDays": 62
+      },
+      "containers": [
+        { "id": "ct-sync", "name": "file-sync", "image": "syncthing:latest", "status": "running", "color": "#fb923c" }
+      ],
+      "scripts": [
+        { "id": "job-scrub", "name": "pool-scrub.sh", "schedule": "0 4 * * 0", "status": "ok", "color": "#fbbf24" }
+      ],
+      "tags": ["storage", "nfs"]
+    },
+    {
+      "id": "vm-backup",
+      "name": "vm-backup",
+      "type": "vm",
+      "hypervisorId": "hypervisor-02",
+      "role": "Serveur de sauvegardes dédupliquées",
+      "address": "203.0.113.30",
+      "status": "degraded",
+      "orbit": {
+        "radius": 30,
+        "speed": 0.14,
+        "inclinationDeg": -5,
+        "phaseDeg": 210
+      },
+      "appearance": {
+        "color": "#eab308",
+        "accentColor": "#fef08a",
+        "radius": 2.0,
+        "surface": "desert"
+      },
+      "metrics": {
+        "cpuPercent": 35,
+        "ramPercent": 46,
+        "storagePercent": 84,
+        "uptimeDays": 19
+      },
+      "containers": [
+        { "id": "ct-backup-srv", "name": "backup-engine", "image": "restic-server:latest", "status": "running", "color": "#facc15" }
+      ],
+      "scripts": [
+        { "id": "job-verify", "name": "verify-archives.sh", "schedule": "0 5 * * 1", "status": "warning", "color": "#fbbf24" }
+      ],
+      "tags": ["backup"]
+    },
+    {
+      "id": "workstation-lab",
+      "name": "workstation-lab",
+      "type": "workstation",
+      "hypervisorId": "hypervisor-02",
+      "role": "Poste d'administration et tests",
+      "address": "203.0.113.40",
+      "status": "online",
+      "orbit": {
+        "radius": 40,
+        "speed": 0.11,
+        "inclinationDeg": 7,
+        "phaseDeg": 320
+      },
+      "appearance": {
+        "color": "#14b8a6",
+        "accentColor": "#99f6e4",
+        "radius": 1.8,
+        "surface": "oceanic"
+      },
+      "metrics": {
+        "cpuPercent": 12,
+        "ramPercent": 37,
+        "storagePercent": 45,
+        "uptimeDays": 5
+      },
+      "containers": [],
+      "scripts": [
+        { "id": "job-lint", "name": "check-configs.sh", "schedule": "manuel", "status": "idle", "color": "#94a3b8" }
+      ],
+      "tags": ["admin"]
+    }
+  ],
+  "links": [
+    {
+      "from": "vm-proxy",
+      "to": "vm-apps",
+      "label": "HTTPS interne",
+      "protocol": "HTTPS",
+      "bandwidthMbps": 420,
+      "color": "#38bdf8",
+      "bidirectional": true
+    },
+    {
+      "from": "vm-apps",
+      "to": "nas-01",
+      "label": "Montage NFS inter-secteur",
+      "protocol": "NFSv4",
+      "bandwidthMbps": 850,
+      "color": "#fb923c",
+      "bidirectional": true
+    },
+    {
+      "from": "lxc-monitoring",
+      "to": "vm-apps",
+      "label": "Collecte métriques",
+      "protocol": "HTTP",
+      "bandwidthMbps": 45,
+      "color": "#a78bfa",
+      "bidirectional": false
+    },
+    {
+      "from": "lxc-monitoring",
+      "to": "nas-01",
+      "label": "Sonde stockage",
+      "protocol": "SNMP",
+      "bandwidthMbps": 15,
+      "color": "#a78bfa",
+      "bidirectional": false
+    },
+    {
+      "from": "nas-01",
+      "to": "vm-backup",
+      "label": "Réplication nocturne",
+      "protocol": "SSH/Restic",
+      "bandwidthMbps": 620,
+      "color": "#facc15",
+      "bidirectional": false
+    },
+    {
+      "from": "hypervisor-01",
+      "to": "hypervisor-02",
+      "label": "Lien dorsal inter-hyperviseurs",
+      "protocol": "10GbE",
+      "bandwidthMbps": 2400,
+      "color": "#34d399",
+      "bidirectional": true
+    }
+  ]
+}

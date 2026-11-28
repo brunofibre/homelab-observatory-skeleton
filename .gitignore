@@ -1,0 +1,14 @@
+# Copies de référence privées (à déplacer en ../sources_ref/ avant publication)
+sources_ref/
+
+# Archives temporaires npm / sauvegardes locales
+*.tgz
+*.bak
+*.bak.*
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+node_modules/
+.env
+.env.*

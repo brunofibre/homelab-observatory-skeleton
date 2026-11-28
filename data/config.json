@@ -1,0 +1,86 @@
+{
+  "app": {
+    "name": "Homelab Observatory",
+    "version": "1.0.0",
+    "storagePrefix": "observatory_"
+  },
+  "dataSource": {
+    "mode": "demo",
+    "demoPath": "./data/nodes.json",
+    "liveEndpoint": "./data/live-sample.json",
+    "schemaPath": "./data/nodes.schema.json",
+    "liveRefreshSeconds": 30
+  },
+  "theme": {
+    "background": "#050914",
+    "nebulaTint": "#0c1b36",
+    "panelBackground": "rgba(8, 17, 34, 0.88)",
+    "panelBorder": "rgba(56, 189, 248, 0.38)",
+    "textPrimary": "#e2ecf8",
+    "textMuted": "#8ea4c2",
+    "accent": "#38bdf8",
+    "accentWarm": "#fbbf24",
+    "statusColors": {
+      "online": "#34d399",
+      "running": "#34d399",
+      "ok": "#34d399",
+      "degraded": "#fbbf24",
+      "warning": "#fbbf24",
+      "maintenance": "#a78bfa",
+      "idle": "#94a3b8",
+      "offline": "#f87171",
+      "stopped": "#f87171",
+      "error": "#f87171"
+    },
+    "defaultNodeColors": {
+      "hypervisor": "#f59e0b",
+      "vm": "#38bdf8",
+      "lxc": "#22d3ee",
+      "nas": "#fb923c",
+      "router": "#a78bfa",
+      "workstation": "#34d399",
+      "service": "#60a5fa",
+      "container": "#38bdf8",
+      "script": "#fbbf24",
+      "link": "#38bdf8"
+    }
+  },
+  "scales": {
+    "systemSpacing": 130,
+    "defaultSunRadius": 5.5,
+    "defaultPlanetRadius": 2.0,
+    "containerSize": 0.42,
+    "scriptSize": 0.36,
+    "sectorMapScale": 0.42
+  },
+  "orbital": {
+    "globalSpeed": 1.0,
+    "defaultOrbitRadiusStep": 11,
+    "defaultOrbitBaseRadius": 16,
+    "defaultNodeSpeed": 0.18,
+    "containerOrbitSpeed": 0.9,
+    "scriptOrbitSpeed": 1.35,
+    "flowPulseSpeed": 0.45
+  },
+  "display": {
+    "showOrbits": true,
+    "showLabels": true,
+    "showLinks": true,
+    "showSatellites": true,
+    "starCount": 2400,
+    "starfieldRadius": 650,
+    "enableAntialias": true,
+    "maxPixelRatio": 2
+  },
+  "camera": {
+    "observatoryFov": 50,
+    "observatoryPosition": [0, 68, 128],
+    "sectorMapFov": 46,
+    "sectorMapPosition": [0, 95, 130],
+    "near": 0.2,
+    "far": 3000
+  },
+  "plugins": [
+    "./plugins/example-beacon.plugin.js"
+  ]
+}

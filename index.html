@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Observatoire Homelab 3D</title>
+  <link rel="stylesheet" href="./css/observatory.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="viewport" aria-label="Scène 3D de l'Observatoire Homelab"></canvas>
+  <div id="label-layer" class="label-layer" aria-hidden="true"></div>
+
+  <header class="hud-top">
+    <div class="hud-brand">
+      <h1 id="app-title">Observatoire Homelab 3D</h1>
+      <p id="app-subtitle">Chargement de la configuration…</p>
+    </div>
+
+    <div class="hud-actions">
+      <div class="segmented" role="group" aria-label="Source de données">
+        <button type="button" id="btn-mode-demo" class="btn">Démo</button>
+        <button type="button" id="btn-mode-live" class="btn">Live</button>
+      </div>
+      <button type="button" id="btn-load-file" class="btn">Importer JSON…</button>
+      <input type="file" id="file-input" accept=".json,application/json" hidden>
+      <a class="btn btn-primary" href="./carte-sectorielle.html">Carte Sectorielle →</a>
+      <button type="button" id="btn-credits" class="btn">© Crédits</button>
+    </div>
+  </header>
+
+  <aside class="hud-sidebar" aria-label="Navigateur d'infrastructure">
+    <h2>Navigateur</h2>
+    <input type="search" id="search-input" class="search-input" placeholder="Filtrer un nœud, un rôle…">
+    <div id="filter-pills" class="filter-pills"></div>
+    <div id="entity-list" class="entity-list"></div>
+    <div class="summary-strip">
+      <div><strong id="stat-hypervisors">0</strong>Soleils</div>
+      <div><strong id="stat-nodes">0</strong>Nœuds</div>
+      <div><strong id="stat-satellites">0</strong>Satellites</div>
+    </div>
+  </aside>
+
+  <aside id="inspector" class="hud-inspector hidden" aria-label="Détails de l'élément sélectionné">
+    <div class="inspector-header">
+      <span class="inspector-kind">Inspection</span>
+      <button type="button" id="inspector-close" class="btn" aria-label="Fermer">✕</button>
+    </div>
+    <div id="inspector-content"></div>
+  </aside>
+
+  <footer class="hud-bottom">
+    <div class="dock-group">
+      <button type="button" id="btn-play-pause" class="btn">⏸ Pause</button>
+      <label class="speed-control">
+        Vitesse
+        <input type="range" id="speed-range" min="0.1" max="3" step="0.1" value="1">
+        <span id="speed-value">1.0×</span>
+      </label>
+    </div>
+
+    <div class="dock-group">
+      <button type="button" id="btn-toggle-orbits" class="btn">Orbites</button>
+      <button type="button" id="btn-toggle-labels" class="btn">Étiquettes</button>
+      <button type="button" id="btn-toggle-links" class="btn">Liens</button>
+      <button type="button" id="btn-toggle-satellites" class="btn">Satellites</button>
+      <button type="button" id="btn-reset-camera" class="btn">Recadrer</button>
+    </div>
+  </footer>
+
+  <div id="tooltip" class="tooltip hidden" role="status"></div>
+  <div id="error-overlay" class="error-overlay hidden" role="alert"></div>
+
+  <div id="credits-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="credits-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="credits-title">Crédits &amp; Licences</h2>
+        <button type="button" id="credits-close" class="btn">Fermer</button>
+      </div>
+      <div data-credits-body></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/observatory-app.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      setTimeout(function () {
+        if (!window.__OBSERVATORY_BOOTED__ && window.location.protocol === 'file:') {
+          var box = document.getElementById('error-overlay');
+          if (!box) return;
+          box.classList.remove('hidden');
+          box.innerHTML =
+            '<div class="error-card">' +
+            '<h2>Ouverture directe en file:// bloquée par le navigateur</h2>' +
+            '<p class="error-subtitle">Les navigateurs modernes bloquent le chargement des modules JavaScript ES locaux via <code>file://</code>.</p>' +
+            '<div class="error-hint">Pour lancer la démo 100 % hors-ligne en 1 seconde, ouvrez un terminal dans ce dossier et exécutez :<br><code>python3 -m http.server 8000</code><br>Puis ouvrez <code>http://localhost:8000/</code>.</div>' +
+            '</div>';
+        }
+      }, 900);
+    });
+  </script>
+</body>
+</html>

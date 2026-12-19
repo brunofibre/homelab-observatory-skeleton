@@ -1,3 +1,6 @@
+{ printf '> 🇫🇷 **Français** | [🇬🇧 **English version**](README.en.md)\n\n'; cat README.md; } > README.md.tmp && mv README.md.tmp README.md
+head -n 3 README.md
+
 # Observatoire Homelab 3D & Carte Sectorielle V2 (Squelette 100 % Dynamique)
 
 Un squelette communautaire **léger, hors-ligne (zéro CDN), 100 % piloté par JSON et sous licence MIT pure** pour visualiser votre homelab sous forme de systèmes solaires 3D et de carte sectorielle astrométrique.

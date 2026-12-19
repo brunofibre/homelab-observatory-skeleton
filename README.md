@@ -1,5 +1,4 @@
-{ printf '> 🇫🇷 **Français** | [🇬🇧 **English version**](README.en.md)\n\n'; cat README.md; } > README.md.tmp && mv README.md.tmp README.md
-head -n 3 README.md
+> 🇫🇷 **Français** | [🇬🇧 **English version**](README.en.md)
 
 # Observatoire Homelab 3D & Carte Sectorielle V2 (Squelette 100 % Dynamique)
 

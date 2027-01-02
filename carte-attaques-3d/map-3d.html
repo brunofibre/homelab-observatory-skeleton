@@ -5065,7 +5065,7 @@ document.addEventListener('pointerdown', e => {
 (() => {
   const box = $('top10'), head = $('top10-head'), tab = $('top10-tab'), foot = $('top10-foot'), chev = $('top10-chev');
   if(!box || !head || !tab || !foot) return;
-  const KEY = 'sentinel3d_top10_collapsed';
+  const KEY = 'sentinel3d_top10_collapsed'; // gitleaks:allow (nom de clé localStorage, pas un secret)
   const small = window.innerHeight < 820 || window.innerWidth < 900;
   let stored = null;
   try{ stored = localStorage.getItem(KEY); }catch(_e){}

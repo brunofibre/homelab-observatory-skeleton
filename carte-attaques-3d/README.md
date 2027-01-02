@@ -4,6 +4,14 @@ Squelette communautaire mono-fichier ([`map-3d.html`](./map-3d.html)) permettant
 
 ---
 
+![Carte plate inclinée à 45°, panneau latéral ouvert, mode démo](./docs/media/apercu-carte-45.png)
+
+![Globe 3D avec la zone protégée masquée sous le bouclier](./docs/media/apercu-globe.png)
+
+*Captures en mode démo : adresses de documentation RFC 5737 et villes tirées au hasard, aucune donnée réelle.*
+
+---
+
 ## 1. Ce que c'est
 
 - **Double projection 3D temps réel :** bascule instantanée entre **Carte plate inclinée à 45°** (plateau tactique) et **Globe 3D à 0°**, propulsée par MapLibre GL JS, deck.gl et deux couches WebGL2 natives (shaders GLSL ES 3.00).

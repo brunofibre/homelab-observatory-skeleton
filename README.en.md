@@ -223,6 +223,12 @@ For security, the loader only accepts local paths under `./plugins/*.js` listed 
 
 ---
 
+## Add-on: 3D map of incoming attacks
+
+The [`carte-attaques-3d/`](./carte-attaques-3d/) folder contains a 3D world map of incoming attacks (globe and 45° tilted map, hexagonal shield, comets) in a single HTML file. It starts in demo mode with fictional data and can read your own JSON files, including your CrowdSec alerts. Its [README](./carte-attaques-3d/README.md) (in French) explains everything.
+
+---
+
 ## How Far I Took It
 
 > *"Your imagination is the only limit. Here is what I built with it: spaceships, a comet, portals, a sector map… These elements were removed from the public skeleton to respect copyrights (Stargate/MGM fan art, third-party models) and my privacy. Feel free to create or source your own for private use while respecting their licenses."*

@@ -223,6 +223,12 @@ Par sécurité, le chargeur n'accepte que des chemins locaux sous `./plugins/*.j
 
 ---
 
+## Complément : carte 3D des attaques entrantes
+
+Le dossier [`carte-attaques-3d/`](./carte-attaques-3d/) contient une carte monde 3D des attaques entrantes (globe et carte inclinée à 45°, bouclier hexagonal, comètes), dans un seul fichier HTML. Elle démarre en mode démo avec des données fictives et peut lire vos propres fichiers JSON, y compris vos alertes CrowdSec. Tout est expliqué dans [son README](./carte-attaques-3d/README.md).
+
+---
+
 ## Jusqu'où je suis allé
 
 > *« Votre imagination est la seule limite. Voici ce que j'en ai fait : vaisseaux, comète, portes, carte sectorielle… Ces éléments ont été retirés du squelette public pour respecter les droits d'auteur (fan art Stargate/MGM, modèles tiers) et ma vie privée. À vous de créer ou récupérer les vôtres, pour un usage privé et en respectant leurs licences. »*
